@@ -8,9 +8,9 @@ const systemStyles = `
     100% { transform: translateY(0px); opacity: 0.95; }
   }
   @keyframes softCanvasPulse {
-    0% { filter: brightness(1); }\r
-    50% { filter: brightness(1.02); }\r
-    100% { filter: brightness(1); }\r
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.02); }
+    100% { filter: brightness(1); }
   }
  .media-aspect-ratio-box {
     width: 100%;
@@ -64,11 +64,34 @@ const systemStyles = `
     justify-content: space-between;
     align-items: center;
   }
-.luxury-responsive-grid {
+  
+  /* UPDATED: Automatically scales columns based on available container width instead of breaking on mobile screens */
+  .luxury-responsive-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); 
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
     gap: 2.5rem;
   }
+
+  /* ADDED: Dynamic adjustments for small mobile viewports */
+  @media (max-width: 640px) {
+    .sticky-filter-panel {
+      padding: 1rem 1.5rem;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .luxury-responsive-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .typing-text {
+      white-space: normal;
+      animation: none;
+      width: auto;
+      border-right: none;
+    }
+  }
+
   .luxury-item-card {
     background: #ffffff;
     border-radius: 6px;
@@ -130,7 +153,7 @@ const completeInventoryData = [
   },
   {
     id: 308,
-    name: "KISAH Men's Jacket - Embroidered Cotton Blend - Indian Wedding Outfit for Men",
+    name: "KISAH Men's Jacket - Embro Embroidered Cotton Blend - Indian Wedding Outfit for Men",
     department: "Mens Wear",
     category: "Dresses",
     price: 42,
@@ -415,7 +438,7 @@ function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [actionModalItem, setActionModalItem] = useState(null);
 
-  // Orders Log Database State
+  // Orders Log Database State[cite: 1]
   const [placedOrders, setPlacedOrders] = useState([
     { id: "ORD-9942", date: "2026-06-18", total: 145, itemsCount: 2, status: "Delivered" },
     { id: "ORD-8711", date: "2026-07-02", total: 72, itemsCount: 1, status: "In Transit" }
@@ -490,21 +513,21 @@ function App() {
       <style>{systemStyles}</style>
 
       {/* ─── BRAND HEADER NAVIGATION ─── */}
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, height: '80px', backgroundColor: '#ffffff', borderBottom: '1px solid #ffb6c1', display: 'flex', justifyContent: 'space-between', padding: '0 4rem', alignItems: 'center', zIndex: 1000, boxShadow: '0 2px 10px rgba(255,182,193,0.15)' }}>
+      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, height: '80px', backgroundColor: '#ffffff', borderBottom: '1px solid #ffb6c1', display: 'flex', justifyContent: 'space-between', padding: '0 5vw', alignItems: 'center', zIndex: 1000, boxShadow: '0 2px 10px rgba(255,182,193,0.15)' }}>
         <div onClick={() => setCurrentView('home')} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer' }}>
           <div style={{ backgroundColor: '#111827', color: '#ffffff', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1rem', borderRadius: '4px' }}>AA</div>
           <span style={{ fontSize: '1.25rem', fontWeight: '800', letterSpacing: '4px' }}>خوش تہوار</span>
         </div>
 
-        <div style={{ display: 'flex', gap: '2.5rem' }}>
-          <span onClick={() => setCurrentView('home')} style={{ cursor: 'pointer', fontWeight: currentView === 'home' ? 'bold' : '500', color: currentView === 'home' ? '#ff69b4' : '#4b5563' }}>Home</span>
-          <span onClick={() => { setCurrentView('catalog'); setChosenDept('All'); setChosenCategory('All'); }} style={{ cursor: 'pointer', fontWeight: currentView === 'catalog' ? 'bold' : '500', color: currentView === 'catalog' ? '#ff69b4' : '#4b5563' }}>Collections</span>
-          <span onClick={() => setCurrentView('orders')} style={{ cursor: 'pointer', fontWeight: currentView === 'orders' ? 'bold' : '500', color: currentView === 'orders' ? '#ff69b4' : '#4b5563' }}>Track Orders</span>
-          <span onClick={() => setCurrentView('account')} style={{ cursor: 'pointer', fontWeight: currentView === 'account' ? 'bold' : '500', color: currentView === 'account' ? '#ff69b4' : '#4b5563' }}>Profile</span>
+        <div style={{ display: 'flex', gap: 'clamp(1rem, 2.5vw, 2.5rem)' }}>
+          <span onClick={() => setCurrentView('home')} style={{ cursor: 'pointer', fontWeight: currentView === 'home' ? 'bold' : '500', color: currentView === 'home' ? '#ff69b4' : '#4b5563', fontSize: '0.9rem' }}>Home</span>
+          <span onClick={() => { setCurrentView('catalog'); setChosenDept('All'); setChosenCategory('All'); }} style={{ cursor: 'pointer', fontWeight: currentView === 'catalog' ? 'bold' : '500', color: currentView === 'catalog' ? '#ff69b4' : '#4b5563', fontSize: '0.9rem' }}>Collections</span>
+          <span onClick={() => setCurrentView('orders')} style={{ cursor: 'pointer', fontWeight: currentView === 'orders' ? 'bold' : '500', color: currentView === 'orders' ? '#ff69b4' : '#4b5563', fontSize: '0.9rem' }}>Orders</span>
+          <span onClick={() => setCurrentView('account')} style={{ cursor: 'pointer', fontWeight: currentView === 'account' ? 'bold' : '500', color: currentView === 'account' ? '#ff69b4' : '#4b5563', fontSize: '0.9rem' }}>Profile</span>
         </div>
 
-        <div style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => setIsCartOpen(true)}>
-          <span>🛍️ Bag ({globalCartItemTotal})</span>
+        <div style={{ cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem' }} onClick={() => setIsCartOpen(true)}>
+          <span>🛍️ ({globalCartItemTotal})</span>
         </div>
       </nav>
 
@@ -514,8 +537,8 @@ function App() {
         {/* VIEW 1: HOME PRESETS */}
         {currentView === 'home' && (
           <div>
-            <header style={{ backgroundColor: '#ffffff', padding: '5.5rem 4rem 3.5rem 4rem', textAlign: 'center' }}>
-              <h1 className="luxury-hero-title" style={{ fontSize: '3rem', fontWeight: '900', color: '#111827', margin: 0 }}>
+            <header style={{ backgroundColor: '#ffffff', padding: '5.5rem 2rem 3.5rem 2rem', textAlign: 'center' }}>
+              <h1 className="luxury-hero-title" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '900', color: '#111827', margin: 0 }}>
                 WELCOME TO <span style={{ color: '#ff69b4' }}>خوش تہوار</span>
               </h1>
               <p style={{ color: '#6b7280', fontSize: '1.05rem', margin: '1.25rem auto 2.25rem auto', maxWidth: '640px', lineHeight: '1.6' }}>
@@ -527,7 +550,7 @@ function App() {
             </header>
             
             {/* DYNAMIC HERO IMAGE FRAME */}
-            <section style={{ maxWidth: '1200px', margin: '0 auto 2rem auto', padding: '0 2rem' }}>
+            <section style={{ maxWidth: '1200px', margin: '0 auto 2rem auto', padding: '0 1rem' }}>
               <div className="luxury-hero-banner" style={{ width: '100%', aspectRatio: '16/9', maxHeight: '600px', borderRadius: '8px', overflow: 'hidden', position: 'relative', backgroundColor: '#ffffff' }}>
                 <video 
                   src="/a.mp4" 
@@ -537,8 +560,8 @@ function App() {
                   controls
                   style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center' }}
                 />
-                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(transparent, rgba(255, 255, 255, 0.95))', padding: '2rem 3rem' }}>
-                  <h2 style={{ color: '#111827', fontSize: '20px', margin: 0, fontWeight: '500', letterSpacing: '0.5px', textAlign: 'center' }}>
+                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(transparent, rgba(255, 255, 255, 0.95))', padding: '2rem 1.5rem' }}>
+                  <h2 style={{ color: '#111827', fontSize: '16px', margin: 0, fontWeight: '500', letterSpacing: '0.5px', textAlign: 'center' }}>
                     Classic styles that stay relevant beyond seasons and trends.
                   </h2>
                 </div>
@@ -546,13 +569,13 @@ function App() {
             </section>
 
             {/* SEGMENT ROUTING GRID */}
-            <section style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
+            <section style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
               <h3
                 className="typing-text"
                 style={{
-                  fontSize: '1.35rem',
+                  fontSize: '1.2rem',
                   textAlign: 'center',
-                  marginBottom: '4rem',
+                  marginBottom: '2rem',
                   fontWeight: 'bold',
                   letterSpacing: '1px',
                   color: '#ff69b4'
@@ -560,15 +583,17 @@ function App() {
               >
                 Modern clothing crafted with comfort, quality, and confidence in mind.
               </h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
+              
+              {/* UPDATED: Dynamic responsive grid auto-fill ruleset for home categories */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
                 {[
-                  { name: 'men wears', img: '/me.png' ,desc: 'Premium Suits, Casual Shirts, and Luxury Watches'},
+                  { name: 'Mens Wear', img: '/me.png' ,desc: 'Premium Suits, Casual Shirts, and Luxury Watches'},
                   { name: 'Womens Wear', img: '/wo.png',desc: 'Embroidered Shararas, Suits, and Luxury Beauty Essentials' },
-                  { name: 'luxury watches', img: '/wat.png',desc:'premium and luxury watches' },
-                  { name: 'beauty products', img: '/y.png',desc:'shining and beauty' }
+                  { name: 'Luxury Watches', img: '/wat.png',desc:'premium and luxury watches' },
+                  { name: 'Beauty Essentials', img: '/y.png',desc:'shining and beauty' }
                 ].map((dept, index) => (
                   <div key={index} onClick={() => { setChosenDept(dept.name); setChosenCategory('All'); setCurrentView('catalog'); }} className="luxury-item-card">
-                    <div className="media-aspect-ratio-box" style={{ height: '750px' }}>
+                    <div className="media-aspect-ratio-box">
                       <img src={dept.img} alt={dept.name} />
                     </div>
                     <div style={{ padding: '1.25rem', textAlign: 'center', backgroundColor: '#ffffff' }}>
@@ -585,7 +610,7 @@ function App() {
         {currentView === 'catalog' && (
           <div>
             <div className="sticky-filter-panel">
-              <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: '#4b5563' }}>Department:</span>
                 {['All', 'Mens Wear', 'Womens Wear'].map(tab => (
                   <button key={tab} onClick={() => { setChosenDept(tab); setChosenCategory('All'); }} style={{ border: 'none', background: chosenDept === tab ? '#111827' : '#ffffff', color: chosenDept === tab ? '#ffffff' : '#4b5563', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', border: '1px solid #ffb6c1', fontSize: '0.8rem', fontWeight: 'bold' }}>
@@ -595,7 +620,7 @@ function App() {
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: '#4b5563' }}>Category Focus:</span>
+                <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: '#4b5563' }}>Category:</span>
                 <select value={chosenCategory} onChange={(e) => setChosenCategory(e.target.value)} style={{ padding: '0.5rem 1rem', borderRadius: '4px', border: '1px solid #ffb6c1', backgroundColor: '#ffffff', cursor: 'pointer', fontSize: '0.85rem' }}>
                   <option value="All">All Categories</option>
                   {availableCategories.map(cat => (
@@ -605,7 +630,7 @@ function App() {
               </div>
             </div>
 
-            <main style={{ padding: '3rem 4rem' }}>
+            <main style={{ padding: '2rem 5vw' }}>
               <div style={{ marginBottom: '2rem' }}>
                 <h2 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 'bold' }}>Display Grid: <span style={{ color: '#ff69b4' }}>{chosenDept}</span> / {chosenCategory}</h2>
                 <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#6b7280' }}>Showing {sortedAndFilteredCatalog.length} distinct items</p>
@@ -618,7 +643,7 @@ function App() {
                     className="luxury-item-card" 
                     onClick={() => {
                       setActionModalItem(product);
-                      setCurrentView('product-detail'); // Redirects cleanly to the new page
+                      setCurrentView('product-detail');
                       window.scrollTo(0, 0);
                     }}
                   >
@@ -645,8 +670,7 @@ function App() {
 
         {/* VIEW 6: DEDICATED FULL-SCREEN PRODUCT DETAILS PAGE */}
         {currentView === 'product-detail' && actionModalItem && (
-          <main style={{ padding: '4rem', maxWidth: '1200px', margin: '0 auto' }}>
-            {/* Navigation Breadcrumb */}
+          <main style={{ padding: '2rem 5vw', maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{ marginBottom: '2rem' }}>
               <span 
                 onClick={() => setCurrentView('catalog')} 
@@ -656,11 +680,10 @@ function App() {
               </span>
             </div>
 
-            {/* Two-Column Clean Layout */}
-            <div style={{ display: 'flex', gap: '4rem', backgroundColor: '#ffffff', padding: '3.5rem', borderRadius: '8px', border: '1px solid #ffb6c1', alignItems: 'flex-start' }}>
+            {/* Responsive breakdown styling for product detail layout panel */}
+            <div style={{ display: 'flex', gap: '2rem', backgroundColor: '#ffffff', padding: '2rem', borderRadius: '8px', border: '1px solid #ffb6c1', flexWrap: 'wrap' }}>
               
-              {/* Left Column: Full Frame Image View */}
-              <div style={{ width: '45%', aspectRatio: '3 / 4', backgroundColor: '#faf8f9', borderRadius: '6px', overflow: 'hidden', display: 'flex', justifyContent: 'center', alignItems: 'center', border: '1px solid #f3f4f6' }}>
+              <div style={{ flex: '1 1 350px', aspectRatio: '3 / 4', backgroundColor: '#faf8f9', borderRadius: '6px', overflow: 'hidden', display: 'flex', justifyContent: 'center', alignItems: 'center', border: '1px solid #f3f4f6' }}>
                 <img 
                   src={actionModalItem.image} 
                   alt={actionModalItem.name} 
@@ -668,8 +691,7 @@ function App() {
                 />
               </div>
 
-              {/* Right Column: Highlighted Details & Action Block */}
-              <div style={{ width: '55%', display: 'flex', flexDirection: 'column', height: '100%' }}>
+              <div style={{ flex: '1 1 450px', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '0.5rem' }}>
                   <span style={{ backgroundColor: '#fff5f7', color: '#ff69b4', fontSize: '0.75rem', fontWeight: 'bold', padding: '0.3rem 0.8rem', borderRadius: '20px', border: '1px solid rgba(255,105,180,0.2)' }}>
                     {actionModalItem.department}
@@ -679,11 +701,10 @@ function App() {
                   </span>
                 </div>
 
-                <h1 style={{ fontSize: '2rem', fontWeight: '800', color: '#111827', margin: '0 0 1.5rem 0', lineHeight: '1.25' }}>
+                <h1 style={{ fontSize: 'clamp(1.3rem, 4vw, 2rem)', fontWeight: '800', color: '#111827', margin: '0 0 1.5rem 0', lineHeight: '1.25' }}>
                   {actionModalItem.name}
                 </h1>
 
-                {/* Pricing Panel Box */}
                 <div style={{ backgroundColor: '#fff5f7', padding: '1.5rem', borderRadius: '6px', borderLeft: '4px solid #ff69b4', marginBottom: '2rem' }}>
                   <span style={{ fontSize: '0.85rem', color: '#6b7280', display: 'block', marginBottom: '0.2rem' }}>Premium Retail Price</span>
                   <span style={{ fontSize: '2.2rem', fontWeight: '900', color: '#ff69b4' }}>
@@ -694,7 +715,6 @@ function App() {
                   </span>
                 </div>
 
-                {/* Highlighted Description Section */}
                 <div style={{ borderTop: '1px solid #f3f4f6', paddingTop: '1.5rem', marginBottom: '2.5rem' }}>
                   <h3 style={{ fontSize: '1rem', fontWeight: '700', color: '#111827', margin: '0 0 0.75rem 0' }}>
                     Product Presentation & Details
@@ -704,20 +724,19 @@ function App() {
                   </p>
                 </div>
 
-                {/* Order Call-To-Action Controls */}
-                <div style={{ marginTop: 'auto', display: 'flex', gap: '1.5rem' }}>
+                <div style={{ marginTop: 'auto', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                   <button 
                     onClick={() => { handleAddToCart(actionModalItem); setIsCartOpen(true); }} 
-                    style={{ flex: 1, backgroundColor: '#ffffff', border: '2px solid #ff69b4', color: '#ff69b4', padding: '1.1rem', fontWeight: 'bold', borderRadius: '4px', cursor: 'pointer', fontSize: '0.95rem', transition: 'all 0.2s' }}
+                    style={{ flex: '1 1 200px', backgroundColor: '#ffffff', border: '2px solid #ff69b4', color: '#ff69b4', padding: '1.1rem', fontWeight: 'bold', borderRadius: '4px', cursor: 'pointer', fontSize: '0.95rem' }}
                   >
-                    👜 Add Item To Shopping Bag
+                    👜 Add To Shopping Bag
                   </button>
                   
                   <button 
                     onClick={() => { handleAddToCart(actionModalItem); setCurrentView('checkout'); }} 
-                    style={{ flex: 1, backgroundColor: '#111827', color: '#ffffff', border: 'none', padding: '1.1rem', fontWeight: 'bold', borderRadius: '4px', cursor: 'pointer', fontSize: '0.95rem' }}
+                    style={{ flex: '1 1 200px', backgroundColor: '#111827', color: '#ffffff', border: 'none', padding: '1.1rem', fontWeight: 'bold', borderRadius: '4px', cursor: 'pointer', fontSize: '0.95rem' }}
                   >
-                    ⚡ Instant Order Checkout
+                    ⚡ Instant Checkout
                   </button>
                 </div>
               </div>
@@ -728,17 +747,17 @@ function App() {
 
         {/* VIEW 3: CHECKOUT TERMINAL */}
         {currentView === 'checkout' && (
-          <main style={{ padding: '4rem', maxWidth: '750px', margin: '0 auto' }}>
-            <div style={{ backgroundColor: '#ffffff', padding: '3rem', borderRadius: '6px', border: '1px solid #ffb6c1' }}>
+          <main style={{ padding: '2rem 5vw', maxWidth: '750px', margin: '0 auto' }}>
+            <div style={{ backgroundColor: '#ffffff', padding: '2rem', borderRadius: '6px', border: '1px solid #ffb6c1' }}>
               <h2 style={{ margin: '0 0 1.5rem 0', fontWeight: 'bold', fontSize: '1.4rem' }}>Secure Order Settlement Terminal</h2>
               <form onSubmit={handleFormSubmitOrder} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                 <input required placeholder="Your Full Shipping Name" value={shippingForm.name} onChange={e => setShippingForm({...shippingForm, name: e.target.value})} className="luxury-input-element" />
                 <input required type="email" placeholder="Billing Email Address" value={shippingForm.email} onChange={e => setShippingForm({...shippingForm, email: e.target.value})} className="luxury-input-element" />
                 <input required placeholder="Destination Delivery Physical Address Line" value={shippingForm.street} onChange={e => setShippingForm({...shippingForm, street: e.target.value})} className="luxury-input-element" />
                 
-                <div style={{ display: 'flex', gap: '1rem' }}>
-                  <input required placeholder="City Location" value={shippingForm.city} onChange={e => setShippingForm({...shippingForm, city: e.target.value})} className="luxury-input-element" />
-                  <input required placeholder="Postal Zip Code" value={shippingForm.zip} onChange={e => setShippingForm({...shippingForm, zip: e.target.value})} className="luxury-input-element" />
+                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                  <input required placeholder="City Location" value={shippingForm.city} onChange={e => setShippingForm({...shippingForm, city: e.target.value})} className="luxury-input-element" style={{ flex: '1 1 150px' }} />
+                  <input required placeholder="Postal Zip Code" value={shippingForm.zip} onChange={e => setShippingForm({...shippingForm, zip: e.target.value})} className="luxury-input-element" style={{ flex: '1 1 150px' }} />
                 </div>
 
                 <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#fff5f7', borderRadius: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -756,23 +775,23 @@ function App() {
 
         {/* VIEW 4: ORGANIZED ORDERS PAGE */}
         {currentView === 'orders' && (
-          <main style={{ padding: '4rem', maxWidth: '900px', margin: '0 auto' }}>
-            <div style={{ backgroundColor: '#ffffff', padding: '2.5rem', borderRadius: '6px', border: '1px solid #ffb6c1' }}>
+          <main style={{ padding: '2rem 5vw', maxWidth: '900px', margin: '0 auto' }}>
+            <div style={{ backgroundColor: '#ffffff', padding: '2rem', borderRadius: '6px', border: '1px solid #ffb6c1' }}>
               <h2 style={{ margin: '0 0 0.5rem 0', fontWeight: 'bold', fontSize: '1.6rem' }}>Your Transacted Orders</h2>
               <p style={{ color: '#6b7280', fontSize: '0.9rem', marginBottom: '2rem' }}>Review logs and fulfillment parameters of your purchases.</p>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {placedOrders.map((order) => (
-                  <div key={order.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem', border: '1px solid #f3f4f6', borderRadius: '4px', backgroundColor: '#faf8f9' }}>
+                  <div key={order.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem', border: '1px solid #f3f4f6', borderRadius: '4px', backgroundColor: '#faf8f9', flexWrap: 'wrap', gap: '1rem' }}>
                     <div>
                       <span style={{ fontWeight: 'bold', fontSize: '0.95rem', color: '#111827' }}>{order.id}</span>
                       <div style={{ fontSize: '0.8rem', color: '#9ca3af', marginTop: '0.2rem' }}>Placed on: {order.date}</div>
                     </div>
-                    <div style={{ textAlign: 'center' }}>
-                      <span style={{ fontSize: '0.85rem', fontWeight: '500' }}>{order.itemsCount} Total Item(s)</span>
-                    </div>
                     <div>
-                      <span style={{ fontWeight: 'bold', color: '#ff69b4', marginRight: '2rem' }}>${order.total}.00</span>
+                      <span style={{ fontSize: '0.85rem', fontWeight: '500' }}>{order.itemsCount} Item(s)</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', justifyContent: 'space-between', width: '100%', maxWidth: '180px' }}>
+                      <span style={{ fontWeight: 'bold', color: '#ff69b4' }}>${order.total}.00</span>
                       <span style={{ display: 'inline-block', padding: '0.3rem 0.75rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 'bold', backgroundColor: order.status === 'Delivered' ? '#d1fae5' : '#fef3c7', color: order.status === 'Delivered' ? '#065f46' : '#92400e' }}>
                         {order.status}
                       </span>
@@ -786,9 +805,9 @@ function App() {
 
         {/* VIEW 5: USER PROFILE ACCOUNT PAGE */}
         {currentView === 'account' && (
-          <main style={{ padding: '4rem', maxWidth: '800px', margin: '0 auto' }}>
-            <div style={{ backgroundColor: '#ffffff', padding: '3rem', borderRadius: '6px', border: '1px solid #ffb6c1' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', borderBottom: '1px solid #f3f4f6', paddingBottom: '2rem', marginBottom: '2rem' }}>
+          <main style={{ padding: '2rem 5vw', maxWidth: '800px', margin: '0 auto' }}>
+            <div style={{ backgroundColor: '#ffffff', padding: '2rem', borderRadius: '6px', border: '1px solid #ffb6c1' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', borderBottom: '1px solid #f3f4f6', paddingBottom: '2rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
                 <div style={{ width: '70px', height: '70px', borderRadius: '50%', backgroundColor: '#ff69b4', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.6rem', fontWeight: 'bold' }}>
                   FS
                 </div>
@@ -798,13 +817,13 @@ function App() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
                 <div>
                   <h3 style={{ fontSize: '1rem', fontWeight: 'bold', marginBottom: '1rem' }}>Profile Coordinates</h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.9rem' }}>
-                    <div><strong>Registered Email:</strong> fariha@example.com</div>
-                    <div><strong>Prime Phone:</strong> +92 300 2000 89</div>
-                    <div><strong>Default Currency:</strong> USD ($)</div>
+                    <div><strong>Email:</strong> fariha@example.com</div>
+                    <div><strong>Phone:</strong> +92 300 2000 89</div>
+                    <div><strong>Currency:</strong> USD ($)</div>
                   </div>
                 </div>
                 <div>
@@ -824,15 +843,15 @@ function App() {
       {/* ─── ACTION OPTIONS OVERLAY WINDOW ─── */}
       {actionModalItem && currentView !== 'product-detail' && (
         <div onClick={() => setActionModalItem(null)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.45)', zIndex: 4000, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1rem' }}>
-          <div onClick={e => e.stopPropagation()} style={{ backgroundColor: '#ffffff', borderRadius: '6px', width: '100%', maxWidth: '640px', overflow: 'hidden', display: 'flex', boxShadow: '0 25px 50px rgba(0,0,0,0.15)' }}>
-            <div style={{ width: '50%', aspectRatio: '3 / 4', overflow: 'hidden' }}>
+          <div onClick={e => e.stopPropagation()} style={{ backgroundColor: '#ffffff', borderRadius: '6px', width: '100%', maxWidth: '640px', overflowY: 'auto', maxHeight: '90vh', display: 'flex', flexDirection: 'row', flexWrap: 'wrap', boxShadow: '0 25px 50px rgba(0,0,0,0.15)' }}>
+            <div style={{ flex: '1 1 250px', aspectRatio: '3 / 4', overflow: 'hidden' }}>
               <img 
                 src={actionModalItem.image} 
                 alt={actionModalItem.name} 
-                style={{ width: '200px', height: '470px', objectFit: 'cover', objectPosition: 'top center' }} 
+                style={{ width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#faf8f9' }} 
               />
             </div>
-            <div style={{ width: '50%', padding: '2.5rem', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ flex: '1 1 300px', padding: '2rem', display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#ff69b4', fontWeight: 'bold' }}>{actionModalItem.department}</span>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 'bold', margin: '0.4rem 0' }}>{actionModalItem.name}</h2>
               <span style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#ff69b4', marginBottom: '0.8rem' }}>${actionModalItem.price}.00</span>
@@ -897,7 +916,7 @@ function App() {
       )}
 
       {/* ─── PERSISTENT SYSTEM FOOTER ─── */}
-      <footer style={{ flexShrink: 0, backgroundColor: '#ffffff', borderTop: '1px solid #ffb6c1', padding: '3rem 4rem', marginTop: '4rem' }}>
+      <footer style={{ flexShrink: 0, backgroundColor: '#ffffff', borderTop: '1px solid #ffb6c1', padding: '3rem 2rem', marginTop: '4rem' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem' }}>
           <div>
             <span style={{ fontSize: '1.1rem', fontWeight: '800', letterSpacing: '3px', color: '#111827' }}>خوش تہوار</span>
@@ -905,9 +924,9 @@ function App() {
               Redefining premium minimalist fashion coordinates across premium Menswear and Womenswear lines.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: '4rem' }}>
+          <div style={{ display: 'flex', gap: '4rem', flexWrap: 'wrap' }}>
             <div>
-              <h5 style={{ margin: '0 0 0.8rem 0', fontSize: '0.85rem', fontWeight: 'bold', uppercase: 'true' }}>Explore</h5>
+              <h5 style={{ margin: '0 0 0.8rem 0', fontSize: '0.85rem', fontWeight: 'bold' }}>Explore</h5>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.8rem', color: '#4b5563', cursor: 'pointer' }}>
                 <span onClick={() => { setChosenDept('Mens Wear'); setChosenCategory('All'); setCurrentView('catalog'); }}>Mens Wear</span>
                 <span onClick={() => { setChosenDept('Womens Wear'); setChosenCategory('All'); setCurrentView('catalog'); }}>Womens Wear</span>
